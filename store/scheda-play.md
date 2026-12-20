@@ -92,7 +92,7 @@ Serve il permesso di accedere al microfono: senza, l'app non può funzionare.
 
 | Campo | Valore |
 |---|---|
-| Categoria | Medicina, oppure Salute e fitness |
+| Categoria | Medicina |
 | Tag | voce · logopedia · esercizi |
 | Email di contatto | sergiomoro.geo@gmail.com |
 | Norme sulla privacy | https://smacc8.github.io/parkandspeechpat/privacy.html |
