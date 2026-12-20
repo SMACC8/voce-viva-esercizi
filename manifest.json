@@ -34,5 +34,35 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "shot-esercizi.jpg",
+      "sizes": "994x1900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Gli esercizi"
+    },
+    {
+      "src": "shot-tono.jpg",
+      "sizes": "1000x1844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Cambio di tono"
+    },
+    {
+      "src": "shot-intensita.jpg",
+      "sizes": "996x1682",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Intensità massima"
+    },
+    {
+      "src": "shot-dettato.jpg",
+      "sizes": "990x1766",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Dettato"
+    }
   ]
 }
