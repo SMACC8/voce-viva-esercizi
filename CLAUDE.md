@@ -26,9 +26,20 @@ Le due app condividono lo stesso "motore" audio duplicato nei due file:
 Dettato · QR paziente · Impostazioni e info. Storico su `localStorage`, export
 CSV, invio via email, anagrafica paziente chiesta **al salvataggio** (non prima).
 
-**Paziente**: solo 3 esercizi (Intensità massima, Forte e lungo, Cambio di tono)
-+ Cronometro + Dettato + check distanza. **Niente storico, niente salvataggi,
-niente impostazioni.** Esclusa "Normale e lungo" perché puramente valutativa.
+**Paziente**: 3 esercizi (Intensità massima, Forte e lungo, Cambio di tono)
++ Esercizi in serie + Cronometro + Dettato + check distanza. Esclusa "Normale e
+lungo" perché puramente valutativa.
+
+**Nessuna impostazione e nessun dato anagrafico**: non chiede mai nome, cognome
+o codice paziente. Nel dispositivo restano solo `voce_settings` (impostazioni e
+calibrazione) e `voce_lsvt_ultimi` (gli ultimi 20 esiti degli Esercizi in serie:
+date, secondi, hertz — nessun nome). Nessun export, nessun invio.
+
+Dal 20/12/2026 il file paziente **non contiene più** il codice della clinica
+(viste riepilogo/storico/impostazioni/stanze, CSV, mailto): erano 536 righe
+irraggiungibili, tolte prima della pubblicazione sullo store perché
+contraddicevano l'informativa privacy. I due `index.html` restano gemelli solo
+sul **motore audio**, non sull'interfaccia.
 
 ## I test
 
@@ -121,6 +132,28 @@ il guadagno del microfono, non solo l'offset) e la salva in `SET.cal`.
 - Vale per quel telefono a quella distanza: cambiando l'uno o l'altra va rifatta.
 - **Da portare sull'app clinica** (`parkandspeech`): stessa cosa, ma lì la
   schermata può stare dentro Impostazioni invece che dietro la pressione lunga.
+
+## Pubblicazione sugli store
+
+In corso da dicembre 2026, prima l'app paziente poi quella clinica. Impacchettate
+come **TWA** (guscio Android attorno al sito) con PWABuilder: sul Mac non ci sono
+né Node né un JDK, quindi Bubblewrap in locale non è praticabile. Il microfono
+nella TWA è stato provato su Android e **funziona**.
+
+- Informativa privacy: `privacy.html`, pubblicata su
+  https://smacc8.github.io/parkandspeechpat/privacy.html e linkata nel menu
+  (Google la pretende sulla scheda **e** dentro l'app).
+- Nella **Sicurezza dei dati** di Play il Dettato va dichiarato: la Web Speech
+  API manda l'audio ai server di Google, quindi è dato che lascia il dispositivo.
+  Dichiarare "nessun dato raccolto" è il modo più rapido per farsi bocciare.
+- Account personale: servono **12 tester opted-in per 14 giorni consecutivi**
+  prima di poter chiedere l'accesso alla produzione (~7 giorni di revisione).
+- `assetlinks.json` va in `SMACC8.github.io/.well-known/`, con il SHA-256 preso
+  da Play Console **dopo** il primo caricamento, e conterrà le voci di entrambe
+  le app perché condividono il dominio.
+- Da valutare prima di pubblicare: inquadramento sanitario (policy Play sulle
+  app mediche, ed eventuale MDR in UE). Non è un dispositivo diagnostico e la
+  descrizione dello store deve restare coerente.
 
 ## Aperto / da fare
 

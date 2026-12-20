@@ -185,10 +185,6 @@
     <p class="foot" style="margin-top:8px"><a class="lnk" href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p>
   </section>
 
-  <!-- (viste non usate nella versione paziente, tenute nascoste) -->
-  <section id="vSingle" class="view"><select id="roomS" class="roomsel" hidden></select><div id="singleList" hidden></div></section>
-  <section id="vSerie" class="view"><select id="roomR" class="roomsel" hidden></select><span id="serieHint" hidden></span><button id="serieStart" hidden></button></section>
-
   <!-- CRONOMETRO -->
   <section id="vCrono" class="view">
     <button class="btn ghost" id="cronoBack" style="margin-bottom:14px">← Esercizi</button>
@@ -240,182 +236,6 @@
       <button class="btn" id="resNext">Avanti</button>
       <button class="btn sec" id="resRetry">Ripeti</button>
     </div>
-  </section>
-
-  <!-- SUMMARY -->
-  <section id="vSum" class="view">
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Riepilogo sessione</div>
-      <div class="meta" id="sumMeta"></div>
-      <table class="summ"><thead><tr><th>Test</th><th style="text-align:right">Esito chiave</th></tr></thead><tbody id="sumBody"></tbody></table>
-      <p class="hint" id="sumNote"></p>
-    </div>
-    <div class="card" id="savePatCard" style="display:none">
-      <label>Paziente</label>
-      <div class="row" style="margin-bottom:10px">
-        <input type="text" id="nomeF" placeholder="Nome" autocomplete="off">
-        <input type="text" id="cognomeF" placeholder="Cognome" autocomplete="off">
-      </div>
-      <label>Codice paziente</label>
-      <input type="text" id="idF" placeholder="es. RM1962" autocomplete="off">
-    </div>
-    <button class="btn" id="sumSave">Salva nello storico</button>
-    <button class="btn ghost" id="sumHist" style="margin-top:10px;display:none">Vai allo storico</button>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sec" id="sumCopy">Copia riepilogo</button>
-      <button class="btn sec" id="sumCsv">Esporta CSV</button>
-    </div>
-    <button class="btn ghost" id="sumHome" style="margin-top:10px">Nuova sessione</button>
-  </section>
-
-  <!-- HISTORY -->
-  <section id="vHist" class="view">
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Storico</div>
-      <div class="hist" id="histList"></div>
-    </div>
-    <button class="btn" id="histMail">Invia storico via email al medico</button>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sec" id="histCsv">Esporta tutto (CSV)</button>
-      <button class="btn ghost" id="histBack">Indietro</button>
-    </div>
-  </section>
-
-  <!-- INFO / SETTINGS -->
-  <section id="vInfo" class="view">
-    <button class="btn ghost" id="infoBackTop" style="margin-bottom:14px">← Indietro</button>
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Impostazioni</div>
-      <label style="margin-top:6px">Valori intensità</label>
-      <div class="seg" id="segDisplay">
-        <button data-d="livello" class="on">Intensità 0–100</button>
-        <button data-d="db">dB</button>
-      </div>
-      <label style="margin-top:16px">Tema</label>
-      <div class="themes" id="themeRow"></div>
-      <label style="margin-top:16px">Orientamento comandi</label>
-      <div class="seg" id="segOrient">
-        <button data-o="paziente" class="on">Paziente</button>
-        <button data-o="medico">Medico (capovolto)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Soglie di avvio</div>
-      <label style="margin-top:6px">Voce normale — <span id="lblNorm" style="color:var(--teal)"></span></label>
-      <input type="range" id="slNorm" min="-55" max="-20" step="1">
-      <label style="margin-top:14px">Voce forte — <span id="lblLoud" style="color:var(--teal)"></span></label>
-      <input type="range" id="slLoud" min="-50" max="-10" step="1">
-      <p class="hint">La soglia "normale" non può superare la "forte": si spingono a vicenda. Più basso (verso −55) = più sensibile.</p>
-      <label style="margin-top:14px">Durata max “Intensità massima” — <span id="lblMax" style="color:var(--teal)"></span></label>
-      <input type="range" id="slMax" min="5" max="60" step="5">
-      <p class="hint" style="margin-top:6px">“Intensità massima” e “Cambio di tono” usano la <b>registrazione continua</b>: non si fermano alle pause (utile per liste di parole o vocalizzi in serie). Termina con <b>“Ferma ora”</b> o al tempo massimo qui sopra.</p>
-      <button class="btn" id="goCheck" style="margin-top:18px">📏 &nbsp;Check distanza / livello&nbsp; ›</button>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Schema “Cambio di tono”</div>
-      <p class="hint" style="margin-top:0">Sequenza di fasi: il paziente deve <b>mantenere</b> la voce dentro un intervallo di frequenza per un tempo. Fino a 5 fasi (Hz e secondi).</p>
-      <div id="tonoMgr"></div>
-      <button class="btn sec" id="tonoAdd" style="margin-top:6px">＋ Aggiungi fase</button>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Stanze</div>
-      <div class="hist" id="roomMgr" style="margin-bottom:12px"></div>
-      <div class="row">
-        <input type="text" id="roomNew2" placeholder="Nuova stanza · es. Studio 1 · VM10" autocomplete="off">
-        <button class="btn" id="roomSave2" style="flex:0 0 auto;width:auto;padding:0 18px">＋</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Schema “Test in serie”</div>
-      <div id="serieMgr" class="hist"></div>
-      <p class="hint">Attiva/disattiva, riordina con ▲▼ e imposta le ripetizioni di ciascun test.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Email del medico</div>
-      <input type="text" id="medEmail" placeholder="medico@esempio.it" autocomplete="off" inputmode="email">
-      <p class="hint">Usata per inviare il referto dal riepilogo. Nessun dato va su un server: si apre la tua app di posta già compilata.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Dati</div>
-      <button class="btn sec" id="setDel" style="color:var(--bad);border-color:#3a2530">Cancella cronologia</button>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Posizionare il telefono</div>
-      <svg viewBox="0 0 420 220" width="100%" style="max-width:380px;display:block;margin:8px auto 4px">
-        <circle cx="92" cy="112" r="46" fill="none" stroke="#36d6c3" stroke-width="2.5"/>
-        <path d="M138 104 l14 9 -13 6" fill="none" stroke="#36d6c3" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M124 130 q10 7 19 1" fill="none" stroke="#36d6c3" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="106" cy="98" r="3" fill="#36d6c3"/>
-        <g stroke="#ff6b54" stroke-width="2" fill="none">
-          <path d="M158 124 q10 5 0 13"/>
-          <path d="M170 116 q18 11 0 29"/>
-          <path d="M182 108 q28 18 0 45"/>
-        </g>
-        <g stroke="#7f95a3" stroke-width="1.5">
-          <line x1="150" y1="176" x2="296" y2="176" stroke-dasharray="5 5"/>
-        </g>
-        <path d="M150 176 l9 -4.5 0 9 z" fill="#7f95a3"/>
-        <path d="M296 176 l-9 -4.5 0 9 z" fill="#7f95a3"/>
-        <text x="223" y="168" text-anchor="middle" fill="#7f95a3" font-size="14" font-family="monospace">~30 cm</text>
-        <g transform="rotate(-10 322 112)">
-          <rect x="300" y="70" width="44" height="84" rx="8" fill="#13212d" stroke="#36d6c3" stroke-width="2.5"/>
-          <rect x="306" y="80" width="32" height="58" rx="3" fill="#0f1a24" stroke="#1c8c81" stroke-width="1"/>
-          <circle cx="322" cy="146" r="2.5" fill="#36d6c3"/>
-          <circle cx="322" cy="75" r="2" fill="#ff6b54"/>
-        </g>
-        <g stroke="#7f95a3" stroke-width="2.5" fill="none" stroke-linecap="round">
-          <line x1="322" y1="158" x2="322" y2="196"/>
-          <line x1="322" y1="196" x2="306" y2="202"/>
-          <line x1="322" y1="196" x2="338" y2="202"/>
-        </g>
-      </svg>
-      <p class="hint" style="font-size:14.5px">Telefono <b style="color:var(--teal)">fisso su un supporto</b>, microfono all'altezza della bocca, distanza <b style="color:var(--teal)">~30&nbsp;cm</b> uguale ad ogni sessione. Leggermente <b style="color:var(--teal)">fuori asse (~45°)</b> così il fiato non colpisce il microfono. Stesso telefono e stessa stanza nel tempo: è ciò che rende le misure confrontabili.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Perché questi test</div>
-      <p class="hint" style="font-size:14.5px">Nel Parkinson la <b>disartria ipocinetica</b> dà voce debole (ipofonia), tono piatto (monopitch) e <b>calo d'intensità verso fine emissione</b>. La <b>LSVT&nbsp;LOUD</b> — unico trattamento con evidenza di <b>Livello&nbsp;I</b> per la voce nel PD — lavora su fonazione sostenuta a massimo sforzo ed estensione di frequenza. I 4 test ricalcano questi compiti: durata (MPT), intensità e sua tenuta, stabilità ed estensione del tono.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Valori di riferimento</div>
-      <table class="summ">
-        <thead><tr><th>Parametro</th><th style="text-align:right">Orientativo (adulti)</th></tr></thead>
-        <tbody>
-          <tr><td>MPT — durata</td><td class="n">U 25–35 s · D 15–25 s</td></tr>
-          <tr><td>MPT critico</td><td class="n">≤ 7 s</td></tr>
-          <tr><td>F0 — tono parlato</td><td class="n">U 100–150 · D 180–250 Hz</td></tr>
-          <tr><td>Jitter (local)</td><td class="n">&lt; 1 %</td></tr>
-          <tr><td>Shimmer (local)</td><td class="n">&lt; 3 %</td></tr>
-          <tr><td>HNR</td><td class="n">&gt; 20 dB</td></tr>
-        </tbody>
-      </table>
-      <p class="hint" style="font-size:13.5px;margin-top:12px">Soglie da letteratura su microfono calibrato in laboratorio. Dipendono da metodo e software (MDVP e Praat danno numeri diversi). I valori di quest'app <b>non sono direttamente confrontabili</b> con queste soglie: servono come direzione. Confronta il paziente <b>con sé stesso</b> nel tempo, non con i numeri assoluti.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Metodo e limiti</div>
-      <p class="hint" style="font-size:14.5px">Cattura con guadagno automatico, cancellazione eco e riduzione rumore <b>disattivati</b> (necessario per non falsare l'intensità). Intensità in <b>dBFS relativi</b>; diventano <b>dB SPL</b> solo dopo la calibrazione a due punti con fonometro (pressione lunga sul logo), valida per quel telefono a quella distanza. Nel CSV restano sempre i dBFS. Tono rilevato per autocorrelazione (60–500 Hz). Jitter/shimmer/HNR sono <b>stime per frame</b> (~16 ms), non ciclo-per-ciclo come Praat: ottimi come trend longitudinale, non come valori clinici assoluti.</p>
-    </div>
-
-    <div class="card">
-      <div class="ttitle" style="font-size:22px">Riferimenti</div>
-      <p class="hint" style="font-size:13.5px;line-height:1.7">
-        • <b>LSVT LOUD</b> — Ramig et al. (es. RCT, <i>Mov Disord</i> 2018). Evidenza Livello I per la voce nel PD.<br>
-        • <b>Praat</b> — Boersma &amp; Weenink. Software di riferimento per l'analisi acustica.<br>
-        • <b>Norme MPT</b> — Hirano (1968), <i>Folia Phoniatrica</i>.<br>
-        • <b>Scale percettive</b> — GRBAS (Hirano) e CAPE-V (ASHA), compilate dal clinico.
-      </p>
-    </div>
-
-    <button class="btn ghost" id="infoBack">Indietro</button>
   </section>
 
   <!-- CHECK DISTANZA -->
@@ -569,7 +389,6 @@
 <script>
 "use strict";
 /* ============================ MODEL ============================ */
-const PATIENT = true;
 const TESTS = [
   { id:"max", n:1, titolo:"Intensità massima",
     istruzione:'Pronuncia <b>“A”</b> (oppure le parole) il più <b>FORTE</b> possibile. Le pause non fermano la registrazione.',
@@ -592,7 +411,7 @@ const METRIC_INFO = {
 let mode = "batt";
 let queue = [];        // array of test ids to run (with duplicates for repetitions)
 let qIdx = 0;
-let session = null;    // {nome,cognome,id,stanza,datetime, runs:[{id,rep,m}]}
+let session = null;    // {datetime, runs:[{id,rep,m}]} — nessun dato anagrafico
 
 /* ============================ SETTINGS / THEMES ============================ */
 const THEMES = {
@@ -606,7 +425,7 @@ const THEME_ORDER = ["notte","ambra","indaco","foresta","chiaro"];
 
 /* calibrazione SPL: limiti di plausibilità della retta SPL = a·dBFS + b */
 const CAL_A_MIN=0.4, CAL_A_MAX=2.5, CAL_GAP_MIN=6, CAL_DSPL_MIN=3;
-const DEF_SET = { display:"livello", theme:"notte", orient:"paziente", onsetNorm:-38, onsetLoud:-30, medicoEmail:"", maxDur:15,
+const DEF_SET = { display:"livello", theme:"notte", orient:"paziente", onsetNorm:-38, onsetLoud:-30, maxDur:15,
   cal:{ on:false, a:1, b:0, p1:null, p2:null, ts:0 }, goal:{on:false,unit:"",v:null}, lsvt:{reps:15, st:1},
   serie:{ order:["max","forte","normale","glissando"], active:{max:true,forte:true,normale:true,glissando:true}, reps:{max:1,forte:1,normale:1,glissando:1} },
   tono:{ stages:[ {fmin:100,fmax:150,tmin:3,tmax:5,color:"verde"}, {fmin:150,fmax:220,tmin:3,tmax:5,color:"azzurro"}, {fmin:220,fmax:300,tmin:3,tmax:5,color:"rosa"} ] } };
@@ -964,182 +783,7 @@ $("resRetry").addEventListener("click", ()=>{
   if(last && last.id===curTest.id) session.runs.pop();
   startTest(curTest);
 });
-$("resNext").addEventListener("click", ()=>{
-  if(mode==="single"){ showView("vMenu"); return; }
-  qIdx++;
-  if(qIdx>=queue.length){ buildSummary(); }
-  else startTest(TESTS.find(t=>t.id===queue[qIdx]));
-});
-
-/* ============================ SUMMARY ============================ */
-function keyEsito(id,m){
-  if(id==="max") return calOn() ? `picco ${Math.round(spl(m.peakDb))} dB SPL`
-    : (SET.display==="db" ? `picco ${Math.round(m.peakDb)} dB` : `livello picco ${livello(m.peakDb)}/100`);
-  if(id==="forte"||id==="normale"){ const t=trendTag(m.trendSlope); return `MPT ${m.mpt.toFixed(1)} s · ${t.txt}`; }
-  if(id==="glissando"){ const st=m.stages||[]; const ok=st.filter(s=>s.pass).length; return `${ok}/${st.length} fasi mantenute`; }
-  return "–";
-}
-function sumMetaHtml(){
-  const nome=`${(session.nome||"")} ${(session.cognome||"")}`.trim();
-  const who = nome ? `<b>${nome}</b>${session.id?" · "+session.id:""}` : `<b style="color:var(--muted)">Paziente da inserire al salvataggio</b>`;
-  return `${who}<br>${session.stanza?session.stanza+" · ":""}${new Date(session.datetime).toLocaleString("it-IT")}`;
-}
-function buildSummary(){
-  // reset stato salvataggio
-  saveArmed=false; $("savePatCard").style.display="none";
-  $("sumSave").textContent="Salva nello storico"; $("sumSave").disabled=false;
-  $("sumHist").style.display="none";
-  $("sumMeta").innerHTML = sumMetaHtml();
-  const body=$("sumBody"); body.innerHTML="";
-  session.runs.forEach(r=>{
-    const t=TESTS.find(x=>x.id===r.id); if(!t) return;
-    const tot=queue.filter(q=>q===r.id).length, rep = tot>1 ? ` (rip. ${r.rep})` : "";
-    body.insertAdjacentHTML("beforeend", `<tr><td>${t.titolo}${rep}</td><td class="n">${keyEsito(r.id,r.m)}</td></tr>`);
-  });
-  // dynamic range note (last forte vs last normale)
-  let note="* Jitter / Shimmer / HNR: stime su microfono di telefono — utili come trend, non come valori assoluti certificati.";
-  const f=[...session.runs].reverse().find(r=>r.id==="forte");
-  const n=[...session.runs].reverse().find(r=>r.id==="normale");
-  if(f&&n){
-    const dr = calOn() ? `${Math.round(SET.cal.a*(f.m.meanDb-n.m.meanDb))} dB`
-      : (SET.display==="db" ? `${Math.round(f.m.meanDb-n.m.meanDb)} dB` : `${livello(f.m.meanDb)-livello(n.m.meanDb)} punti`);
-    note = `Range dinamico forte − normale: <b style="color:var(--teal)">${dr}</b>. `+note;
-  }
-  $("sumNote").innerHTML = note;
-  showView("vSum");
-}
-
-/* ============================ STORAGE / EXPORT ============================ */
-const KEY="voce_sessions_v1";
-const loadAll = ()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||[] }catch{ return [] } };
-const saveAll = a => localStorage.setItem(KEY, JSON.stringify(a));
-
-let saveArmed=false;
-$("sumSave").addEventListener("click", ()=>{
-  if(!saveArmed){
-    $("savePatCard").style.display="";
-    $("nomeF").value=session.nome||""; $("cognomeF").value=session.cognome||""; $("idF").value=session.id||"";
-    $("sumSave").textContent="Conferma e salva";
-    saveArmed=true; $("nomeF").focus();
-    $("savePatCard").scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
-  const nome=$("nomeF").value.trim(), cognome=$("cognomeF").value.trim();
-  if(!nome && !cognome){ toast("Inserisci almeno il nome del paziente"); $("nomeF").focus(); return; }
-  session.nome=nome; session.cognome=cognome; session.id=$("idF").value.trim();
-  $("sumMeta").innerHTML = sumMetaHtml();
-  const all=loadAll();
-  const slim = JSON.parse(JSON.stringify(session));
-  (slim.runs||[]).forEach(r=>{ delete r.m._frames; });
-  all.unshift(slim); saveAll(all);
-  saveArmed=false; $("savePatCard").style.display="none";
-  $("sumSave").textContent="Salvato ✓"; $("sumSave").disabled=true;
-  $("sumHist").style.display="";
-  toast("Sessione salvata");
-});
-$("sumHist").addEventListener("click", renderHist);
-$("sumHome").addEventListener("click", ()=> showView("vMenu"));
-$("sumCopy").addEventListener("click", ()=>{
-  navigator.clipboard.writeText(textReport(session)).then(()=>toast("Riepilogo copiato")).catch(()=>toast("Copia non riuscita"));
-});
-$("sumCsv").addEventListener("click", ()=> downloadCsv([session], `voce_${session.id||"paz"}.csv`));
-
-function textReport(s){
-  let o=`PARK&SPEECH — ${s.nome||""} ${s.cognome||""} ${s.id?"("+s.id+")":""}\n${s.stanza?"Stanza: "+s.stanza+"\n":""}${new Date(s.datetime).toLocaleString("it-IT")}\n`;
-  getRuns(s).forEach(r=>{ const t=TESTS.find(x=>x.id===r.id), m=r.m; if(!t)return;
-    const tot=getRuns(s).filter(x=>x.id===r.id).length, rp = tot>1?` (rip.${r.rep})`:"";
-    o+=`\n• ${t.titolo}${rp}: ${keyEsito(r.id,m)}`;
-    const intTxt = calOn() ? "intensità media "+Math.round(spl(m.meanDb))+" dB SPL"
-      : (SET.display==="db" ? "intensità media "+Math.round(m.meanDb)+" dB" : "livello medio "+livello(m.meanDb)+"/100");
-    o+=`\n   ${intTxt} · tono ${m.f0.toFixed(0)} Hz`;
-    if(t.metrics.includes("jitter")) o+=` · jitter ${m.jitter.toFixed(2)}% · shimmer ${m.shimmer.toFixed(2)}% · HNR ${m.hnr.toFixed(1)} dB`;
-  });
-  return o;
-}
-
-const CSV_COLS=["data","stanza","paziente","codice","test","ripetizione","mpt_s","meanDb","peakDb","f0_hz","f0sd_hz","f0min","f0max","range_semit","trend_dbs","jitter_pct","shimmer_pct","hnr_db"];
-const CSV_SEP=";";
-function csvRows(sessions){
-  const rows=[CSV_COLS.join(CSV_SEP)];
-  sessions.forEach(s=>{
-    getRuns(s).forEach(r=>{ const m=r.m; if(!m)return;
-      const row=[ new Date(s.datetime).toISOString(), s.stanza||"", `${s.nome||""} ${s.cognome||""}`.trim(), s.id||"",
-        r.id, r.rep||1, num(m.mpt), num(m.meanDb), num(m.peakDb), num(m.f0), num(m.f0sd), num(m.f0min), num(m.f0max),
-        num(m.range), num(m.trendSlope), num(m.jitter), num(m.shimmer), num(m.hnr) ];
-      rows.push(row.map(csvCell).join(CSV_SEP));
-    });
-  });
-  return rows.join("\r\n");
-}
-// numeri con virgola decimale (Excel IT)
-const num = v => (typeof v==="number" && isFinite(v)) ? String(Math.round(v*100)/100).replace(".", ",") : "";
-const csvCell = v => /[;"\r\n]/.test(String(v)) ? '"'+String(v).replace(/"/g,'""')+'"' : v;
-function downloadCsv(sessions,name){
-  const blob=new Blob(["\uFEFF"+csvRows(sessions)],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast("CSV esportato");
-}
-
-/* ============================ HISTORY ============================ */
-$("infoBack").addEventListener("click", ()=> showView("vMenu"));
-$("infoBackTop").addEventListener("click", ()=> showView("vMenu"));
-$("histBack").addEventListener("click", ()=> showView("vMenu"));
-$("histCsv").addEventListener("click", ()=>{ const a=loadAll(); if(!a.length) return toast("Storico vuoto"); downloadCsv(a,"voce_storico.csv"); });
-
-function historyReport(all){
-  let o="PARK&SPEECH — Storico ("+all.length+" sessioni)\n";
-  all.forEach(s=>{
-    const runs=getRuns(s);
-    const main=runs.find(r=>r.id==="normale")||runs.find(r=>r.id==="forte")||runs[0]||{m:{}};
-    const mpt = main.m&&main.m.mpt ? main.m.mpt.toFixed(1)+"s" : "–";
-    o+=`\n${new Date(s.datetime).toLocaleString("it-IT")} · ${(s.nome||"")+" "+(s.cognome||"")}`.trimEnd()
-      +`${s.id?" ("+s.id+")":""}${s.stanza?" · "+s.stanza:""} · MPT ${mpt}`;
-  });
-  return o;
-}
-$("histMail").addEventListener("click", async ()=>{
-  const all=loadAll(); if(!all.length) return toast("Storico vuoto");
-  const to=(SET.medicoEmail||"").trim();
-  const fname="parkspeech_storico.csv";
-  const file=new File(["\uFEFF"+csvRows(all)], fname, {type:"text/csv"});
-
-  // 1) Mobile: condivisione nativa col SOLO file (niente testo, o Gmail scarta l'allegato).
-  //    Si apre il pannello di condivisione: scegli Gmail e il CSV resta allegato.
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{
-      await navigator.share({ files:[file], title:"Park&Speech — storico" });
-      return;
-    }catch(e){
-      if(e && e.name==="AbortError") return; // annullato: non aprire altro
-      // altri errori: passo al fallback qui sotto
-    }
-  }
-
-  // 2) Dove non c'è la condivisione file (es. desktop): SCARICO sempre il CSV (azione garantita),
-  //    poi provo ad aprire la mail già indirizzata. Il toast avvisa comunque dell'avvenuto download.
-  downloadCsv(all, fname);
-  const subj="Park&Speech — storico ("+all.length+" sessioni)";
-  const body=historyReport(all)+"\n\nIl file "+fname+" è stato scaricato: allegalo a questa email.";
-  setTimeout(()=>{
-    try{ window.location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; }catch(e){}
-  }, 800);
-  toast(to ? "CSV scaricato — allegalo alla mail aperta" : "CSV scaricato — imposta l'email del medico in Impostazioni");
-});
-
-function renderHist(){
-  const all=loadAll(), list=$("histList"); list.innerHTML="";
-  if(!all.length){ list.innerHTML='<p class="hint">Nessuna sessione salvata.</p>'; }
-  all.forEach(s=>{
-    const runs=getRuns(s);
-    const main = runs.find(r=>r.id==="normale")||runs.find(r=>r.id==="forte")||runs[0]||{m:{}};
-    const mpt = main.m&&main.m.mpt;
-    list.insertAdjacentHTML("beforeend",
-      `<div class="hrow"><div><div class="hn">${(s.nome||"")+" "+(s.cognome||"")}</div>
-       <div class="hd">${new Date(s.datetime).toLocaleString("it-IT")}${s.stanza?" · "+s.stanza:""}${s.id?" · "+s.id:""}</div></div>
-       <div class="hv">${mpt?mpt.toFixed(1)+" s":"–"}</div></div>`);
-  });
-  showView("vHist");
-}
+$("resNext").addEventListener("click", ()=> showView("vMenu"));
 
 /* ============================ SCOPE / SPARK ============================ */
 // scala del volume per la griglia: unità mostrata ↔ dBFS (dipende da modo e calibrazione)
@@ -1299,35 +943,13 @@ function drawSpark(cv, fr){
 }
 
 /* ============================ MENU / FLUSSI ============================ */
-function newSession(stanza){ session={ nome:"", cognome:"", id:"", stanza:stanza||"", datetime:Date.now(), runs:[] }; }
+function newSession(){ session={ datetime:Date.now(), runs:[] }; }
 
-// build single test list
-const sl=$("singleList");
-TESTS.forEach(t=>{
-  const el=document.createElement("button"); el.className="titem";
-  el.innerHTML=`<span class="n">${t.n}</span><span><span class="tt">${t.titolo}</span><span class="td">${t.istruzione.replace(/<[^>]+>/g,"")}</span></span>`;
-  el.addEventListener("click",()=>{ newSession($("roomS").value); mode="single"; queue=[t.id]; qIdx=0; startTest(t); });
-  sl.appendChild(el);
-});
-
-function buildQueue(){
-  const sc=SET.serie, q=[];
-  sc.order.forEach(id=>{ if(sc.active[id]){ const reps=Math.max(1,sc.reps[id]||1); for(let k=0;k<reps;k++) q.push(id); } });
-  return q.length ? q : TESTS.map(t=>t.id);
-}
-function updateSerieHint(){
-  const names=SET.serie.order.filter(id=>SET.serie.active[id]).map(id=>{ const t=TESTS.find(x=>x.id===id); const r=SET.serie.reps[id]; return t.titolo+(r>1?` ×${r}`:""); });
-  $("serieHint").textContent = names.length ? "Sequenza: "+names.join(" · ") : "Nessun test attivo — configuralo in Impostazioni.";
-}
-$("serieStart").addEventListener("click",()=>{
-  const q=buildQueue(); if(!q.length) return toast("Nessun test attivo");
-  newSession($("roomR").value); mode="batt"; queue=q; qIdx=0; startTest(TESTS.find(t=>t.id===queue[0]));
-});
 function backOut(){ showView("vMenu"); }
 
 // menu paziente
 document.querySelectorAll('.mbtn[data-ex]').forEach(b=> b.addEventListener("click",()=>{
-  const id=b.dataset.ex; newSession(""); mode="single"; queue=[id]; qIdx=0; startTest(TESTS.find(t=>t.id===id));
+  const id=b.dataset.ex; newSession(); mode="single"; queue=[id]; qIdx=0; startTest(TESTS.find(t=>t.id===id));
 }));
 $("mCrono").addEventListener("click", ()=> showView("vCrono"));
 $("mCheck").addEventListener("click", async ()=>{ if(!await initMic()) return; $("ckLvK").textContent=intLabel(); showView("vCheck"); checkLoop(); });
@@ -1449,164 +1071,8 @@ $("croStartBtn").addEventListener("click", croStart);
 $("croStopBtn").addEventListener("click", croStop);
 $("croResetBtn").addEventListener("click", croReset);
 
-/* ============================ STANZE ============================ */
-const RKEY="voce_rooms", RSEL="voce_room_sel";
-function loadRooms(){ try{ const r=JSON.parse(localStorage.getItem(RKEY)); return Array.isArray(r)&&r.length?r:["Studio 1"]; }catch{ return ["Studio 1"]; } }
-function saveRooms(r){ localStorage.setItem(RKEY, JSON.stringify(r)); }
-function renderRooms(sel){
-  const rooms=loadRooms();
-  const chosen = sel || localStorage.getItem(RSEL) || rooms[0];
-  document.querySelectorAll(".roomsel").forEach(s=>{
-    s.innerHTML="";
-    rooms.forEach(name=>{ const o=document.createElement("option"); o.value=name; o.textContent=name; s.appendChild(o); });
-    s.value = rooms.includes(chosen)?chosen:rooms[0];
-  });
-}
-document.querySelectorAll(".roomsel").forEach(s=> s.addEventListener("change", ()=>{
-  localStorage.setItem(RSEL, s.value); renderRooms(s.value);
-}));
-renderRooms();
-
-/* ============================ IMPOSTAZIONI ============================ */
-function refreshRooms(){ renderRooms(localStorage.getItem(RSEL)||undefined); renderRoomMgr(); }
-function renderRoomMgr(){
-  const rooms=loadRooms(), box=$("roomMgr"); box.innerHTML="";
-  rooms.forEach(name=>{
-    const row=document.createElement("div"); row.className="mgrow";
-    row.innerHTML=`<span class="nm">${name}</span>`;
-    const x=document.createElement("button"); x.className="xbtn"; x.textContent="×";
-    x.addEventListener("click", ()=>{
-      let r=loadRooms().filter(n=>n!==name); if(!r.length) r=["Studio 1"];
-      saveRooms(r); if(localStorage.getItem(RSEL)===name) localStorage.setItem(RSEL,r[0]);
-      refreshRooms(); toast("Stanza rimossa");
-    });
-    row.appendChild(x); box.appendChild(row);
-  });
-}
-$("roomSave2").addEventListener("click", ()=>{
-  const name=$("roomNew2").value.trim(); if(!name) return toast("Scrivi un nome");
-  const rooms=loadRooms(); if(!rooms.includes(name)) rooms.push(name);
-  saveRooms(rooms); localStorage.setItem(RSEL,name);
-  $("roomNew2").value=""; refreshRooms(); toast("Stanza aggiunta");
-});
-
-// Display dB / intensità
-document.querySelectorAll("#segDisplay button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#segDisplay button").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on"); SET.display=b.dataset.d; saveSet();
-}));
-// Orientamento
-document.querySelectorAll("#segOrient button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#segOrient button").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on"); SET.orient=b.dataset.o; saveSet();
-}));
-// Temi
-function renderThemes(){
-  const row=$("themeRow"); row.innerHTML="";
-  THEME_ORDER.forEach(id=>{
-    const t=THEMES[id]; const b=document.createElement("button");
-    b.className="sw"+(SET.theme===id?" on":""); b.style.background=t.bg2;
-    b.innerHTML=`<b style="background:${t.teal}"></b>`;
-    b.title=t.label;
-    b.addEventListener("click",()=>{ SET.theme=id; saveSet(); applyTheme(id); renderThemes(); });
-    row.appendChild(b);
-  });
-}
-// Sliders soglie (normale non può superare forte: si spingono a vicenda)
-function setSliders(){
-  $("slNorm").value=SET.onsetNorm; $("slLoud").value=SET.onsetLoud;
-  $("lblNorm").textContent=SET.onsetNorm+" dBFS"; $("lblLoud").textContent=SET.onsetLoud+" dBFS";
-  $("slMax").value=SET.maxDur; $("lblMax").textContent=SET.maxDur+" s";
-}
-$("slNorm").addEventListener("input", e=>{
-  SET.onsetNorm=+e.target.value;
-  if(SET.onsetNorm>SET.onsetLoud){ SET.onsetLoud=SET.onsetNorm; $("slLoud").value=SET.onsetLoud; $("lblLoud").textContent=SET.onsetLoud+" dBFS"; }
-  $("lblNorm").textContent=SET.onsetNorm+" dBFS"; saveSet();
-});
-$("slLoud").addEventListener("input", e=>{
-  SET.onsetLoud=+e.target.value;
-  if(SET.onsetLoud<SET.onsetNorm){ SET.onsetNorm=SET.onsetLoud; $("slNorm").value=SET.onsetNorm; $("lblNorm").textContent=SET.onsetNorm+" dBFS"; }
-  $("lblLoud").textContent=SET.onsetLoud+" dBFS"; saveSet();
-});
-$("slMax").addEventListener("input", e=>{ SET.maxDur=+e.target.value; $("lblMax").textContent=SET.maxDur+" s"; saveSet(); });
-
-// Schema "Cambio di tono"
-function renderTono(){
-  const box=$("tonoMgr"); box.innerHTML="";
-  SET.tono.stages.forEach((st,i)=>{
-    const row=document.createElement("div"); row.className="tstage";
-    row.innerHTML=`<span class="si">${i+1}</span>
-      <div class="tcol"><span class="tlab">Hz min</span><input class="tin" type="number" inputmode="numeric" data-k="fmin" value="${st.fmin}"></div>
-      <div class="tcol"><span class="tlab">Hz max</span><input class="tin" type="number" inputmode="numeric" data-k="fmax" value="${st.fmax}"></div>
-      <div class="tcol"><span class="tlab">sec min</span><input class="tin" type="number" inputmode="numeric" data-k="tmin" value="${st.tmin}"></div>
-      <div class="tcol"><span class="tlab">sec max</span><input class="tin" type="number" inputmode="numeric" data-k="tmax" value="${st.tmax}"></div>
-      <div class="tcolors">
-        ${["verde","azzurro","rosa"].map(c=>`<button class="cch${st.color===c?" on":""}" data-c="${c}" style="background:${bandColor(c)}" title="${c}"></button>`).join("")}
-      </div>`;
-    const x=document.createElement("button"); x.className="xbtn"; x.textContent="×";
-    x.addEventListener("click",()=>{ if(SET.tono.stages.length<=1) return toast("Serve almeno una fase"); SET.tono.stages.splice(i,1); saveSet(); renderTono(); });
-    row.appendChild(x);
-    row.querySelectorAll(".tin").forEach(inp=> inp.addEventListener("change",()=>{
-      const v=Math.max(0,Math.round(+inp.value||0)); st[inp.dataset.k]=v; saveSet();
-    }));
-    row.querySelectorAll(".cch").forEach(ch=> ch.addEventListener("click",()=>{ st.color=ch.dataset.c; saveSet(); renderTono(); }));
-    box.appendChild(row);
-  });
-}
-$("tonoAdd").addEventListener("click",()=>{
-  if(SET.tono.stages.length>=5) return toast("Massimo 5 fasi");
-  const last=SET.tono.stages[SET.tono.stages.length-1]||{fmax:150,tmin:3,tmax:5};
-  SET.tono.stages.push({ fmin:last.fmax, fmax:Math.round(last.fmax*1.4), tmin:last.tmin, tmax:last.tmax, color:["verde","azzurro","rosa"][SET.tono.stages.length%3] });
-  saveSet(); renderTono();
-});
-
-// Schema test in serie
-function renderSerie(){
-  const box=$("serieMgr"); box.innerHTML="";
-  SET.serie.order.forEach((id,idx)=>{
-    const t=TESTS.find(x=>x.id===id); const on=SET.serie.active[id];
-    const row=document.createElement("div"); row.className="mgrow";
-    row.innerHTML=`<div class="chk${on?" on":""}">${on?"✓":""}</div><span class="nm">${t.titolo}</span>`;
-    const stp=document.createElement("div"); stp.className="stp";
-    stp.innerHTML=`<button class="mini" data-a="up">▲</button><button class="mini" data-a="dn">▼</button>
-      <button class="mini" data-a="minus">−</button><span class="nm" style="flex:0 0 auto;min-width:46px;text-align:center">×${SET.serie.reps[id]}</span><button class="mini" data-a="plus">+</button>`;
-    row.appendChild(stp); box.appendChild(row);
-    row.querySelector(".chk").addEventListener("click",()=>{ SET.serie.active[id]=!SET.serie.active[id]; saveSet(); renderSerie(); });
-    stp.querySelector('[data-a="up"]').addEventListener("click",()=>{ if(idx>0){ const o=SET.serie.order; [o[idx-1],o[idx]]=[o[idx],o[idx-1]]; saveSet(); renderSerie(); }});
-    stp.querySelector('[data-a="dn"]').addEventListener("click",()=>{ const o=SET.serie.order; if(idx<o.length-1){ [o[idx+1],o[idx]]=[o[idx],o[idx+1]]; saveSet(); renderSerie(); }});
-    stp.querySelector('[data-a="minus"]').addEventListener("click",()=>{ SET.serie.reps[id]=Math.max(1,SET.serie.reps[id]-1); saveSet(); renderSerie(); });
-    stp.querySelector('[data-a="plus"]').addEventListener("click",()=>{ SET.serie.reps[id]=Math.min(5,SET.serie.reps[id]+1); saveSet(); renderSerie(); });
-  });
-}
-
-// Cancella cronologia (doppia conferma)
-let setDelArmed=false, setDelTimer;
-$("setDel").addEventListener("click",()=>{
-  const b=$("setDel");
-  if(!setDelArmed){
-    if(!loadAll().length) return toast("Cronologia già vuota");
-    setDelArmed=true; b.textContent="Tocca ancora per CANCELLARE TUTTO";
-    setDelTimer=setTimeout(()=>{ setDelArmed=false; b.textContent="Cancella cronologia"; },4000);
-  } else {
-    clearTimeout(setDelTimer); setDelArmed=false; b.textContent="Cancella cronologia";
-    localStorage.removeItem(KEY); toast("Cronologia cancellata");
-  }
-});
-
-$("medEmail").addEventListener("input", e=>{ SET.medicoEmail=e.target.value.trim(); saveSet(); });
-
-function openSettings(){
-  // reflect current settings into controls
-  document.querySelectorAll("#segDisplay button").forEach(x=>x.classList.toggle("on",x.dataset.d===SET.display));
-  document.querySelectorAll("#segOrient button").forEach(x=>x.classList.toggle("on",x.dataset.o===SET.orient));
-  $("medEmail").value = SET.medicoEmail||"";
-  renderThemes(); setSliders(); renderRoomMgr(); renderSerie(); renderTono();
-  showView("vInfo");
-}
-
 /* ============================ CHECK DISTANZA ============================ */
 let ckRaf=0;
-$("goCheck").addEventListener("click", async ()=>{ if(!await initMic()) return; $("ckLvK").textContent=intLabel(); showView("vCheck"); checkLoop(); });
 $("ckBack").addEventListener("click", ()=>{ cancelAnimationFrame(ckRaf); showView("vMenu"); });
 function checkLoop(){
   ckRaf=requestAnimationFrame(checkLoop);
@@ -1741,8 +1207,6 @@ $("calBackTop").addEventListener("click", closeCal);
 
 /* apply persisted settings on load */
 applyTheme(SET.theme);
-
-renderRooms();
 
 /* ======================== ESERCIZI IN SERIE ========================= */
 /* Nell'interfaccia NON si usa il nome "LSVT": è un marchio registrato (richiesta della logopedista). */
