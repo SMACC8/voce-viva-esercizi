@@ -1,7 +1,7 @@
 {
-  "id": "/parkandspeechpat/",
-  "name": "Park&Speech Esercizi",
-  "short_name": "Esercizi",
+  "id": "/voce-viva-esercizi/",
+  "name": "Voce Viva Esercizi",
+  "short_name": "Voce Viva",
   "description": "Esercizi di voce per chi segue un percorso logopedico: intensità, durata della fonazione e cambio di tono, con misure in tempo reale. Pensata per la malattia di Parkinson.",
   "lang": "it",
   "dir": "ltr",

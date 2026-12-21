@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Feature graphic 1024x500 per Google Play — Park&Speech Esercizi.
+"""Feature graphic 1024x500 per Google Play — Voce Viva Esercizi.
 Disegnata a 4x e rimpicciolita, così curve e bordi restano morbidi."""
 from PIL import Image, ImageDraw, ImageFont
 import math
+import os
+RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 S = 4                       # supercampionamento
 W, H = 1024 * S, 500 * S
@@ -20,7 +22,7 @@ def font(px, idx=0):
 # ============ 1. misure, prima di disegnare ============
 f_tit = font(82, 0)         # Bold
 f_sub = font(44, 2)         # Demi Bold
-titolo, sub = "Park&Speech", "Esercizi di voce"
+titolo, sub = "Voce Viva", "Esercizi di voce"
 
 misuratore = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 def misura(t, f):
@@ -109,6 +111,6 @@ d.text((TX, TY + h_tit + gap - o_sub), sub, font=f_sub, fill=TEAL, anchor="la")
 
 # ============ 6. salvataggio ============
 out = img.resize((1024, 500), Image.LANCZOS)
-out.save("/Users/sergiomoro/Documents/Code/parkandspeechpat/feature-graphic.png",
+out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "feature-graphic.png"),
          "PNG", optimize=True)
 print("fatta:", out.size, out.mode)

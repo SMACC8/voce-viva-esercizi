@@ -1,4 +1,4 @@
-# Park&Speech — contesto progetto
+# Voce Viva — contesto progetto
 
 App per l'analisi e l'esercizio della voce, sviluppata per una logopedista che
 segue pazienti con **malattia di Parkinson** (disartria ipocinetica).
@@ -9,8 +9,33 @@ monitoraggio ed esercizio.
 
 | App | Repository | Indirizzo | Destinatario |
 |---|---|---|---|
-| Clinica | `parkandspeech` | https://smacc8.github.io/parkandspeech/ | logopedista |
-| Esercizi | `parkandspeechpat` | https://smacc8.github.io/parkandspeechpat/ | paziente, in autonomia |
+| Clinica | `voce-viva-studio` | https://smacc8.github.io/voce-viva-studio/ | logopedista |
+| Esercizi | `voce-viva-esercizi` | https://smacc8.github.io/voce-viva-esercizi/ | paziente, in autonomia |
+
+## I nomi — fissati il 21/12/2026, non cambiarli
+
+Il progetto si chiamava **Park&Speech**, nome inventato perché suonava bene.
+Abbandonato prima della pubblicazione: per un italiano «Park» è un parcheggio,
+la `&` non è ammessa nei package ID Android e rompe nomi di file e URL, e il
+rimando al Parkinson restringeva l'app a un pubblico che non è il suo.
+
+| | Paziente | Clinica |
+|---|---|---|
+| Repo | `voce-viva-esercizi` | `voce-viva-studio` |
+| Package ID | `io.github.smacc8.voceviva.esercizi` | `io.github.smacc8.voceviva.studio` |
+| Nome su Play | Voce Viva Esercizi | Voce Viva Studio |
+| `short_name` | Voce Viva | VV Studio |
+| Cache del SW | `voceviva-eserc-vN` | `voceviva-studio-vN` |
+
+Il **package ID è permanente**: Google non consente di cambiarlo né di riusarlo.
+L'indirizzo del sito è altrettanto vincolante, perché la app sullo store è un
+guscio che carica quell'URL.
+
+**Il Parkinson non compare nel nome.** Gli esercizi (durata della fonazione,
+intensità, estensione di tono) servono anche in altre disartrie, nelle disfonie
+e nella voce che invecchia: il Parkinson è il motivo per cui l'app è nata, non
+il suo confine. Resta nominato nella descrizione dello store e dentro l'app,
+dove è vero e dove aiuta chi lo cerca a trovarla.
 
 Entrambe: **PWA vanilla**, un unico `index.html` autosufficiente (HTML+CSS+JS
 inline, nessun framework, nessun build), più `sw.js`, `manifest.json`,
@@ -91,7 +116,7 @@ Sono tutti nati da bug reali costati settimane. Prima di toccarli, capire perch�
 7. **CSV per Excel italiano**: separatore `;`, virgola decimale, BOM UTF-8, CRLF.
 
 8. **Service worker network-first**, con versione cache da incrementare ad ogni
-   rilascio (`voce-vN` e `voce-paz-vN`), altrimenti i telefoni servono la versione
+   rilascio (`voceviva-studio-vN` e `voceviva-eserc-vN`), altrimenti i telefoni servono la versione
    vecchia. Se una PWA è già installata, spesso serve disinstallare + hard refresh.
 
 ## Impostazioni (solo app clinica)
@@ -130,7 +155,7 @@ il guadagno del microfono, non solo l'offset) e la salva in `SET.cal`.
   (live, risultati, riepilogo, referto). Senza, tutto torna come prima.
   **Nel CSV restano sempre i dBFS.**
 - Vale per quel telefono a quella distanza: cambiando l'uno o l'altra va rifatta.
-- **Da portare sull'app clinica** (`parkandspeech`): stessa cosa, ma lì la
+- **Da portare sull'app clinica** (`voce-viva-studio`): stessa cosa, ma lì la
   schermata può stare dentro Impostazioni invece che dietro la pressione lunga.
 
 ## Pubblicazione sugli store
@@ -141,7 +166,7 @@ né Node né un JDK, quindi Bubblewrap in locale non è praticabile. Il microfon
 nella TWA è stato provato su Android e **funziona**.
 
 - Informativa privacy: `privacy.html`, pubblicata su
-  https://smacc8.github.io/parkandspeechpat/privacy.html e linkata nel menu
+  https://smacc8.github.io/voce-viva-esercizi/privacy.html e linkata nel menu
   (Google la pretende sulla scheda **e** dentro l'app).
 - Nella **Sicurezza dei dati** di Play il Dettato va dichiarato: la Web Speech
   API manda l'audio ai server di Google, quindi è dato che lascia il dispositivo.

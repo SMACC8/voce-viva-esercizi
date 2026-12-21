@@ -1,4 +1,4 @@
-# Scheda Google Play — Park&Speech Esercizi
+# Scheda Google Play — Voce Viva Esercizi
 
 Testi rivolti al paziente. Da incollare in Play Console sotto
 **Scheda principale dello store**.
@@ -8,7 +8,7 @@ Testi rivolti al paziente. Da incollare in Play Console sotto
 ## Nome dell'app (max 30 caratteri)
 
 ```
-Park&Speech Esercizi
+Voce Viva Esercizi
 ```
 
 ---
@@ -34,9 +34,9 @@ Esercizi di voce per chi segue un percorso logopedico. Semplici e guidati.
 ## Descrizione completa (max 4000 caratteri)
 
 ```
-Nel Parkinson la voce tende a farsi più debole senza che te ne accorga. A te sembra di parlare normalmente, e intanto chi ti ascolta ti chiede di ripetere.
+Con il Parkinson, e con altre condizioni che indeboliscono la voce, capita di parlare sempre più piano senza accorgersene. A te sembra di parlare normalmente, e intanto chi ti ascolta ti chiede di ripetere.
 
-Park&Speech Esercizi ti fa allenare la voce a casa, e ti mostra in numeri quello che stai facendo: quanto sei forte, quanto riesci a tenere la voce in un fiato, quanto sali e scendi di tono.
+Voce Viva ti fa allenare la voce a casa, e ti mostra in numeri quello che stai facendo: quanto sei forte, quanto riesci a tenere la voce in un fiato, quanto sali e scendi di tono.
 
 È nata dalla richiesta di una logopedista, per i suoi pazienti.
 
@@ -81,7 +81,7 @@ LA TUA PRIVACY
 
 IMPORTANTE
 
-Park&Speech Esercizi non è un dispositivo medico, non fa diagnosi e non sostituisce il logopedista. È uno strumento per esercitarti e per seguire i tuoi progressi nel tempo, da usare insieme a chi ti segue.
+Voce Viva non è un dispositivo medico, non fa diagnosi e non sostituisce il logopedista. È uno strumento per esercitarti e per seguire i tuoi progressi nel tempo, da usare insieme a chi ti segue.
 
 Serve il permesso di accedere al microfono: senza, l'app non può funzionare.
 ```
@@ -92,10 +92,11 @@ Serve il permesso di accedere al microfono: senza, l'app non può funzionare.
 
 | Campo | Valore |
 |---|---|
+| Nome del pacchetto | `io.github.smacc8.voceviva.esercizi` |
 | Categoria | Medicina |
 | Tag | voce · logopedia · esercizi |
 | Email di contatto | sergiomoro.geo@gmail.com |
-| Norme sulla privacy | https://smacc8.github.io/parkandspeechpat/privacy.html |
+| Norme sulla privacy | https://smacc8.github.io/voce-viva-esercizi/privacy.html |
 | Immagine in primo piano | `store/feature-graphic.png` |
 | Screenshot telefono | `shot-esercizi.jpg`, `shot-tono.jpg`, `shot-intensita.jpg`, `shot-dettato.jpg` |
 

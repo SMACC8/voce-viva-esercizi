@@ -9,6 +9,8 @@ va bene per questo scopo.
 """
 from PIL import Image, ImageDraw
 import math
+import os
+RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 LATO = 512
 S = 4                         # supercampionamento
@@ -66,7 +68,7 @@ for i in range(len(punti) - 1):
         d.ellipse([x-r, y-r, x+r, y+r], fill=TEAL)
 
 out = img.resize((LATO, LATO), Image.LANCZOS)
-out.save("/Users/sergiomoro/Documents/Code/parkandspeechpat/icon-512-maskable.png",
+out.save(os.path.join(RADICE, "icon-512-maskable.png"),
          "PNG", optimize=True)
 print("fatta: %dx%d %s — margine di sicurezza usato %.0f%% del massimo"
       % (out.size[0], out.size[1], out.mode, 100 * fuori / raggio_sicuro))
