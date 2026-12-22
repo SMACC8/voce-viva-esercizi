@@ -180,6 +180,35 @@ nella TWA è stato provato su Android e **funziona**.
   app mediche, ed eventuale MDR in UE). Non è un dispositivo diagnostico e la
   descrizione dello store deve restare coerente.
 
+## Il rifiuto di Google e il riposizionamento (22/12/2026)
+
+Il primo invio è stato **respinto**. Motivo: Google richiede un **account
+aziendale** per quattro tipi di app — finanziarie, **sanitarie**, VPN e
+governative. L'account aziendale richiede un numero **D-U-N-S**, che richiede
+una forma giuridica. Sergio è un privato e Google «non concede deroghe».
+
+Avevano fatto scattare la regola la categoria **Medicina** e la dichiarazione
+**Fisioterapia e riabilitazione** (che nel modulo di Play sta sotto Medicina).
+
+Scelta fatta: **non ricorrere**, e presentare l'app per quello che la sua
+funzione è davvero — esercizio della voce con misure, come un'app che conta le
+ripetizioni in palestra. La funzione non è clinica: non diagnostica, non cura,
+non gestisce dati sanitari. È il contesto di nascita a esserlo.
+
+**L'app non è stata modificata.** Sono cambiati l'intestazione, la descrizione
+del manifest, quattro frasi dell'informativa e la scheda dello store.
+
+Parole da **non** rimettere nei testi rivolti allo store o visibili nell'app:
+Parkinson, logopedista, logopedia, paziente, riabilitazione, terapia, clinico.
+Non perché false, ma perché riportano l'app nella categoria che richiede
+l'account aziendale.
+
+**L'app clinica incontrerà lo stesso muro, peggio.** È fatta per una
+professionista, tiene uno storico, esporta CSV, chiede l'anagrafica: è senza
+ambiguità un'app sanitaria. Lì il riposizionamento non è praticabile. O si
+passa da un account aziendale (anche della logopedista), o si distribuisce come
+PWA dal sito, senza store.
+
 ## Aperto / da fare
 
 - Valutare se il Dettato regge sul campo; l'alternativa affidabile sarebbe una STT
