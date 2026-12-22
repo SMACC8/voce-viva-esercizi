@@ -2,12 +2,12 @@
   "id": "/voce-viva-esercizi/",
   "name": "Voce Viva Esercizi",
   "short_name": "Voce Viva",
-  "description": "Esercizi di voce per chi segue un percorso logopedico: intensità, durata della fonazione e cambio di tono, con misure in tempo reale. Pensata per la malattia di Parkinson.",
+  "description": "Allenamento della voce: intensità, durata della fonazione e cambio di tono, con le misure in tempo reale.",
   "lang": "it",
   "dir": "ltr",
   "categories": [
     "health",
-    "medical"
+    "fitness"
   ],
   "start_url": ".",
   "scope": ".",
